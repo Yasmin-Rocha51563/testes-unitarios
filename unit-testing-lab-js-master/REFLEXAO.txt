@@ -1,0 +1,56 @@
+1. Introdução
+Este projeto consistiu na implemerntação de uma estrutura de testes automatizados dividida em três fases evolutivas, utilizando Node.js 
+e o Vitest. O foco principal foi garantir a integridade de regras de negócio de um e-commerce e aplicar a metodologia TDD.
+
+2. Estrutura do Projeto
+O projeto foi organizado assim:
+Pasta src/: Contém a lógica de negócio e as funções (o código de produção).
+Pasta tests/: Contém os ficheiros de especificação de testes (ficheiros .test.js).
+
+3. Descrição das Etapas
+Projeto 01: Testes Unitários Básicos
+Nesta etapa, foquei em garantir que as funções essenciais do e-commerce estivessem protegidas contra erros.
+Price: Validação do cálculo de preço total.
+Discount: Aplicação correta de percentagens.
+Shipping: Lógica de cálculo de frete baseada no peso.
+Product: Validação de campos obrigatórios e valores negativos.
+Projeto 02: Integração e Modularização
+Nesta fase, implementei a separação de responsabilidades:
+Criei o Motor Matemático (coreMath.js) para operações básicas.
+Desenvolvi as Regras de Negócio (businessLogic.js), onde a obrigatoriedade foi utilizar as funções do motor matemático em vez de
+ operadores nativos. Isso demonstrou o conceito de dependência modular.
+
+Projeto 03: Desenvolvimento Guiado por Testes (TDD)
+Esta foi a etapa mais avançada, onde segui o ciclo Red-Green-Refactor:
+Red: Criação de 24 testes que inicialmente falharam (retornando undefined), pois a lógica ainda não existia.
+Green: Implementação do código estritamente necessário para fazer os testes passarem, incluindo validações críticas como o erro de 
+"Divisão por zero".
+
+Refactor: Limpeza do código para garantir legibilidade e eficiência.
+4. Resultados Obtidos
+A execução final do comando npx vitest run resultou em:
+Test Files: 8 passed (100%)
+Total de Testes: 50 passed (100%)
+Esta cobertura total garante que o sistema lida corretamente com:
+Dados válidos (Caminho feliz).
+Valores limites (Ex: desconto de 0% e 100%).
+Tratamento de erros (Ex: preços negativos, entradas que não são arrays).
+
+5. Conclusão
+A aplicação de testes unitários permitiu identificar falhas de lógica antes mesmo de o código ser finalizado. A metodologia TDD,
+em particular, mostrou-se eficiente para construir um código mais seguro e alinhado com os requisitos solicitados na atividade.
+
+O teste mais difícil de escrever foi o de divisão por zero no Projeto 3 (TDD), porq ele exigia uma correspondência exata da 
+mensagem de erro (toThrow) para que o Vitest aceitasse o resultado. Durante o processo, descobri comportamentos inesperados, como o 
+fato de funções simples retornarem undefined quando a lógica não está explicitamente retornando um valor, o que reforçou a importância 
+de verificar cada etapa do fluxo.
+
+O teste mais complicado que eu realizei foi o da divisão por zero no projeto 3, que utilizava o método TDD. Esse teste exigia que a
+mensagem de erro fosse exatamente igual à mensagem de erro que o Vitest esperava, para que o resultado fosse considerado válido. Durante
+o processo, descobri alguns comportamentos importantes das funções: elas retornam undefined se a lógica não for implementada para retornar
+um valor explícito. Isso reforça a necessidade de verificar cada etapa do código.
+Escolhi os cenários de teste com base em valores de borda e caminhos negativos. Minha intenção não foi apenas testar o caminho feliz, mas
+também o que poderia dar errado, como preços negativos ou descontos superiores a 100 por cento. Testar casos de erro, como o toThrow, é 
+fundamental para garantir que o sistema seja robusto e não falhe silenciosamente. Quando o sistema lança um erro controlado, a interface
+pode fornecer um feedback claro ao usuário. Esse laboratório me ensinou que testar não é apenas encontrar problemas, mas criar um código
+mais organizado e previsívell desde o início.
